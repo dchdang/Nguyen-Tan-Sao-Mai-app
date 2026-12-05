@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --primary-dark: #1a252f;
+  --accent-gold: #c5a059;
+  --text-grey: #555555;
+  --bg-light: #f8f9fa;
+  --white: #ffffff;
+  --like-color: #3498db;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-grey);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans-body {
+  font-family: 'Lato', sans-serif;
+}
+
+.hero-header-bg {
+  background: linear-gradient(rgba(26, 37, 47, 0.72), rgba(26, 37, 47, 0.45)),
+    url('https://i.ytimg.com/vi/fj0zgARAJ2E/maxresdefault.jpg');
+  background-size: cover;
+  background-position: center top;
+  box-shadow: inset 0 -50px 100px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 900px) {
+  .hero-header-bg {
+    background-position: center center;
+  }
+}
+
+.playlist-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.playlist-scroll::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.playlist-scroll::-webkit-scrollbar-track {
+  background: #1a252f;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

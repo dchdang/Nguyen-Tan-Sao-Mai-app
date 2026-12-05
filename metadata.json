@@ -1,0 +1,6 @@
+{
+  "name": "Nhạc sĩ Nguyễn Tấn Sao Mai",
+  "description": "Ứng dụng chính thức của Nhạc sĩ Nguyễn Tấn Sao Mai - Tuyển tập tác phẩm chọn lọc, tiểu sử và bảng tin giao lưu âm nhạc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhạc sĩ Nguyễn Tấn Sao Mai | Official Website</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CẤU HÌNH CHUNG --- */
+        :root {
+            --primary-dark: #1a252f;
+            --accent-gold: #c5a059;
+            --text-grey: #555;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --like-color: #3498db;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-grey);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary-dark); margin-top: 0; }
+        a { text-decoration: none; transition: 0.3s; }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(rgba(26, 37, 47, 0.7), rgba(26, 37, 47, 0.4)), url('https://i.ytimg.com/vi/fj0zgARAJ2E/maxresdefault.jpg');
+            background-size: cover;
+            background-position: center top; 
+            color: var(--white);
+            padding: 120px 20px;
+            text-align: center;
+            box-shadow: inset 0 -50px 100px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            color: var(--white);
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 30px;
+        }
+
+        /* --- NỘI DUNG CHÍNH --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+
+        .bio-section {
+            background: var(--white); padding: 50px;
+            border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            margin-bottom: 60px; border-left: 6px solid var(--accent-gold);
+        }
+
+        .bio-title { font-size: 2.2rem; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px; display: inline-block; }
+        .bio-content p { margin-bottom: 25px; text-align: justify; font-size: 1.1rem; }
+        .bio-highlight { color: var(--primary-dark); font-weight: 700; border-bottom: 2px solid var(--accent-gold); }
+
+        /* --- GIAO DIỆN VIDEO --- */
+        .gallery-wrapper {
+            display: grid; grid-template-columns: 70% 30%; gap: 0;
+            background: #000; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        .video-main-col { background: #111; display: flex; flex-direction: column; }
+
+        .video-placeholder {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+            width: 100%;
+        }
+        .video-placeholder-msg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #888;
+            font-size: 0.95rem;
+            text-align: center;
+            pointer-events: none;
+            width: 90%;
+        }
+        .video-frame-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #000;
+        }
+        .video-frame-container iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+
+        /* Thanh tiêu đề mini khi video thu nhỏ nổi ở góc */
+        .mini-player-bar {
+            display: none;
+            background: #1a252f;
+            color: var(--accent-gold);
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #333;
+        }
+        .mini-player-actions { display: flex; gap: 6px; align-items: center; }
+        .mini-player-btn {
+            background: rgba(255,255,255,0.15);
+            color: #fff; border: none; border-radius: 4px;
+            padding: 2px 8px; cursor: pointer; font-size: 0.78rem;
+        }
+        .mini-player-btn:hover { background: var(--accent-gold); color: #1a252f; }
+        .mini-player-btn.close-mini:hover { background: #e74c3c; color: #fff; }
+
+        .video-frame-container.is-floating {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            top: auto; left: auto;
+            width: 360px; height: 235px;
+            z-index: 9999;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.55);
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-frame-container.is-floating .mini-player-bar { display: flex; }
+        .video-frame-container.is-floating iframe {
+            position: static;
+            flex: 1;
+            width: 100%;
+            height: auto;
+        }
+
+        .video-info-bar { padding: 25px 35px; color: #fff; background: linear-gradient(to bottom, #1a1a1a, #000); }
+        .now-playing-title { font-size: 1.8rem; margin-bottom: 10px; color: var(--accent-gold); }
+        .video-stats { display: flex; gap: 25px; font-size: 0.95rem; color: #bbb; align-items: center; }
+        .stat-item i { color: var(--accent-gold); margin-right: 8px; }
+
+        /* --- NÚT LIKE --- */
+        .like-button-container {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .like-button-container:hover { background-color: rgba(255,255,255,0.1); }
+        .like-button-container.liked { color: var(--like-color); font-weight: bold; }
+        .like-button-container.liked i { color: var(--like-color); transform: scale(1.2); }
+
+        /* --- PLAYLIST --- */
+        .playlist-col {
+            background: #1a252f; color: #fff; border-left: 1px solid #333;
+            display: flex; flex-direction: column; max-height: 700px;
+        }
+
+        .playlist-header {
+            padding: 25px; background: #151e26; font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; color: var(--accent-gold); text-align: center; border-bottom: 1px solid #333; letter-spacing: 1px;
+        }
+
+        .playlist-items { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex-grow: 1; }
+        .playlist-items::-webkit-scrollbar { width: 6px; }
+        .playlist-items::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+        .playlist-items::-webkit-scrollbar-track { background: #1a252f; }
+
+        .playlist-item {
+            display: flex; align-items: center; padding: 18px 25px; cursor: pointer;
+            border-bottom: 1px solid #2c3e50; transition: all 0.3s;
+        }
+        .playlist-item:hover { background-color: #243442; padding-left: 30px; }
+        .playlist-item.active { background-color: var(--accent-gold); color: #1a252f; }
+
+        .item-index { font-size: 0.9rem; opacity: 0.6; margin-right: 20px; font-weight: 700; }
+        .item-info { flex-grow: 1; }
+        .item-title { font-weight: 700; display: block; font-size: 1rem; }
+        .item-meta { font-size: 0.8rem; opacity: 0.8; margin-top: 5px; display: block; font-style: italic; }
+        .playing-icon { display: none; font-size: 1rem; }
+        .playlist-item.active .playing-icon { display: block; }
+        .playlist-item.active .item-index { display: none; }
+
+        /* --- THANH ĐĂNG NHẬP GOOGLE --- */
+        .auth-bar {
+            position: absolute; top: 20px; right: 30px; z-index: 100;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .google-login-btn {
+            background: var(--white); color: var(--primary-dark); border: none;
+            padding: 10px 20px; border-radius: 30px; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: 0.3s; font-family: 'Lato', sans-serif;
+        }
+        .google-login-btn:hover { background: var(--accent-gold); color: var(--white); transform: translateY(-2px); }
+        .user-profile {
+            display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.6);
+            padding: 6px 15px; border-radius: 30px; color: var(--white); border: 1px solid var(--accent-gold);
+            flex-wrap: wrap; justify-content: center;
+        }
+        .user-profile img { width: 32px; height: 32px; border-radius: 50%; }
+        .admin-badge { background: #e74c3c; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; }
+        .logout-btn { background: transparent; color: #ff7675; border: none; cursor: pointer; font-size: 0.9rem; margin-left: 5px; font-weight: bold; }
+        .logout-btn:hover { text-decoration: underline; }
+
+        /* --- NÚT ĐĂNG KÝ KÊNH --- */
+        .sub-button-container {
+            background-color: #cc0000; color: #fff; padding: 8px 18px; border-radius: 20px;
+            cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px;
+            transition: all 0.3s ease; user-select: none; margin-left: auto;
+        }
+        .sub-button-container:hover { background-color: #ff0000; transform: scale(1.03); }
+        .sub-button-container.subscribed { background-color: #333; color: #bbb; border: 1px solid #555; }
+        .sub-button-container i { color: #fff !important; margin-right: 0 !important; }
+        .sub-count-badge { background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 10px; font-size: 0.85rem; }
+
+        /* --- BẢNG ĐIỀU KHIỂN ADMIN --- */
+        #adminPanel {
+            display: none;
+            background: #fff; padding: 35px; border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.15); margin-bottom: 50px;
+            border: 2px solid #e74c3c;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .admin-header {
+            color: #e74c3c; font-size: 1.6rem; margin-bottom: 20px;
+            border-bottom: 2px solid #eee; padding-bottom: 10px;
+            line-height: 1.4;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        .admin-header i { margin-right: 8px; }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .admin-box { background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e1e4e8; }
+        .admin-box h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--primary-dark); }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; color: #333; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px;
+            box-sizing: border-box; font-family: inherit;
+        }
+        .form-group textarea { resize: vertical; }
+        .admin-btn { background: var(--primary-dark); color: var(--accent-gold); border: none; padding: 12px 20px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; }
+        .admin-btn:hover { background: var(--accent-gold); color: var(--primary-dark); }
+        .admin-btn.danger { background: #e74c3c; color: #fff; margin-top: 5px; }
+
+        /* --- BẢNG TIN BÀI BÁO KIỂU FACEBOOK --- */
+        .news-feed-section { margin-top: 70px; }
+        .news-feed-heading {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        .news-feed-sub {
+            text-align: center;
+            color: #777;
+            margin-top: 0;
+            margin-bottom: 35px;
+            font-style: italic;
+        }
+        .fb-feed-container {
+            max-width: 740px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .fb-post-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e4e6eb;
+            overflow: hidden;
+        }
+        .fb-post-header {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px 10px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .fb-author-avatar {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+        .fb-author-info { flex: 1; min-width: 150px; }
+        .fb-author-name {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .fb-post-time { font-size: 0.82rem; color: #888; }
+        .fb-delete-post-btn {
+            background: #fee; color: #e74c3c;
+            border: 1px solid #f5c6cb; border-radius: 6px;
+            padding: 5px 10px; cursor: pointer; font-size: 0.8rem; font-weight: 700;
+        }
+        .fb-delete-post-btn:hover { background: #e74c3c; color: #fff; }
+        .fb-post-body { padding: 6px 20px 14px; }
+        .fb-post-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: var(--primary-dark);
+            margin: 0 0 10px 0;
+            line-height: 1.35;
+        }
+        .fb-post-text {
+            color: #333;
+            font-size: 1.02rem;
+            line-height: 1.75;
+            white-space: pre-line;
+            margin: 0;
+        }
+        .fb-readmore-btn { color: #1877f2; font-weight: 700; cursor: pointer; margin-left: 5px; }
+        .fb-readmore-btn:hover { text-decoration: underline; }
+        .fb-post-image {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            display: block;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            background: #f0f2f5;
+        }
+        .fb-post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: #65676b;
+            border-bottom: 1px solid #e4e6eb;
+        }
+        .fb-post-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 4px 12px;
+            border-bottom: 1px solid #e4e6eb;
+        }
+        .fb-action-btn {
+            background: transparent;
+            border: none;
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #65676b;
+            cursor: pointer;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Lato', sans-serif;
+            transition: 0.2s;
+        }
+        .fb-action-btn:hover { background: #f0f2f5; }
+        .fb-action-btn.liked { color: #1877f2; }
+        .fb-comments-section {
+            padding: 14px 20px 18px;
+            background: #fafbfc;
+        }
+        .fb-comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .fb-comment-item { display: flex; gap: 10px; align-items: flex-start; }
+        .fb-comment-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .fb-comment-bubble {
+            background: #f0f2f5;
+            padding: 8px 14px;
+            border-radius: 16px;
+            max-width: calc(100% - 45px);
+        }
+        .fb-comment-author { font-weight: 700; font-size: 0.88rem; color: #1a252f; }
+        .fb-comment-text {
+            font-size: 0.95rem;
+            color: #222;
+            margin: 2px 0 0 0;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+        .fb-comment-meta {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 3px;
+            margin-left: 10px;
+            display: flex;
+            gap: 12px;
+        }
+        .fb-comment-del { color: #e74c3c; cursor: pointer; font-weight: 700; }
+        .fb-comment-form { display: flex; gap: 10px; align-items: center; }
+        .fb-comment-input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 22px;
+            border: 1px solid #d0d3d8;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+        }
+        .fb-comment-input:focus { border-color: var(--accent-gold); }
+        .fb-comment-send {
+            background: var(--primary-dark);
+            color: var(--accent-gold);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .fb-comment-send:hover { background: var(--accent-gold); color: var(--primary-dark); }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--primary-dark); color: #bbb; text-align: center; padding: 50px 20px; margin-top: 80px; }
+        footer .social-link { color: var(--accent-gold); margin-top: 15px; display: inline-block; font-size: 1.1rem; border: 1px solid var(--accent-gold); padding: 10px 25px; border-radius: 30px; }
+        footer .social-link:hover { background: var(--accent-gold); color: var(--primary-dark); }
+
+        @media (max-width: 900px) {
+            .gallery-wrapper { grid-template-columns: 1fr; }
+            .playlist-col { max-height: 450px; }
+            header h1 { font-size: 2.8rem; }
+            header .subtitle { font-size: 1.2rem; }
+            header { padding: 80px 20px; background-position: center center; }
+            .bio-section { padding: 30px; }
+            .auth-bar { position: static; justify-content: center; margin-bottom: 20px; }
+            .admin-grid { grid-template-columns: 1fr; }
+            .video-stats { flex-wrap: wrap; }
+            .sub-button-container { margin-left: 0; }
+            #adminPanel { padding: 20px; }
+            .admin-header { font-size: 1.25rem; }
+            .video-frame-container.is-floating {
+                width: 240px;
+                height: 165px;
+                bottom: 12px;
+                right: 12px;
+            }
+            .news-feed-heading { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header style="position: relative;">
+        <div class="auth-bar" id="authContainer">
+            <button class="google-login-btn" id="loginBtn">
+                <i class="fab fa-google" style="color: #DB4437;"></i> Đăng nhập Google
+            </button>
+        </div>
+
+        <h1>Nguyễn Tấn Sao Mai</h1>
+        <div class="subtitle">Người Dược sĩ mang tâm hồn Thi sĩ</div>
+    </header>
+
+    <div class="container">
+        <!-- BẢNG QUẢN TRỊ ADMIN (CHỈ HIỆN KHI ĐĂNG NHẬP ĐÚNG MAIL ADMIN) -->
+        <section id="adminPanel">
+            <h2 class="admin-header"><i class="fas fa-user-shield"></i> <span id="adminHeaderText">Bảng Điều Khiển Admin</span></h2>
+            <div class="admin-grid">
+                <!-- Cột 1: Up video mới -->
+                <div class="admin-box">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Đăng Video Mới Lên Web</h3>
+                    <div class="form-group">
+                        <label>Link YouTube hoặc Mã Video ID:</label>
+                        <input type="text" id="newVidUrl" placeholder="VD: https://www.youtube.com/watch?v=fj0zgARAJ2E">
+                    </div>
+                    <div class="form-group">
+                        <label>Tên bài hát:</label>
+                        <input type="text" id="newVidTitle" placeholder="Nhập tên bài hát...">
+                    </div>
+                    <div class="form-group">
+                        <label>Mô tả phụ (hiển thị dưới tên bài):</label>
+                        <input type="text" id="newVidMeta" placeholder="VD: Nguyễn Tấn Sao Mai / Trữ tình...">
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày phát hành:</label>
+                        <input type="text" id="newVidDate" placeholder="VD: 27/11/2026">
+                    </div>
+                    <div id="newVidInitialStats" style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Lượt xem khởi điểm:</label>
+                            <input type="number" id="newVidViews" value="1000">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Lượt Like khởi điểm:</label>
+                            <input type="number" id="newVidLikes" value="100">
+                        </div>
+                    </div>
+                    <button class="admin-btn" id="btnAddVideo"><i class="fas fa-plus-circle"></i> Đăng Video Lên Danh Sách</button>
+                </div>
+
+                <!-- Cột 2: Chỉnh sửa Like, View, Lượt đăng ký (chỉ hiện với Khuedang0711@gmail.com) -->
+                <div class="admin-box" id="adminStatsBox">
+                    <h3><i class="fas fa-sliders-h"></i> Chỉnh Sửa Số Liệu (Like, View, Đăng Ký)</h3>
+                    <div class="form-group">
+                        <label>Chọn bài hát cần sửa:</label>
+                        <select id="editVidSelect"></select>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex:1;">
+                            <label>Tổng Lượt Xem (Views) muốn hiển thị:</label>
+                            <input type="number" id="editVidViews">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Tổng Lượt Thích (Likes) muốn hiển thị:</label>
+                            <input type="number" id="editVidLikes">
+                        </div>
+                    </div>
+                    <button class="admin-btn" id="btnUpdateStats"><i class="fas fa-save"></i> Lưu Chỉnh Sửa Bài Hát</button>
+                    <button class="admin-btn danger" id="btnDeleteVideo"><i class="fas fa-trash"></i> Xóa Bài Hát Này</button>
+
+                    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc;">
+
+                    <div class="form-group">
+                        <label>Chỉnh sửa Tổng Lượt Đăng Ký Kênh (Subscribers):</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="editChannelSubs" placeholder="Số người đăng ký...">
+                            <button class="admin-btn" id="btnUpdateSubs" style="margin-top:0; width: auto; white-space: nowrap;">Cập nhật Sub</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khối 3: Đăng bài báo kiểu Facebook -->
+            <div class="admin-box" style="margin-top: 25px;">
+                <h3><i class="fas fa-pen-nib"></i> Đăng Bài Báo / Bài Viết Mới (Kiểu Facebook)</h3>
+                <div class="form-group">
+                    <label>Tiêu đề bài báo:</label>
+                    <input type="text" id="newPostTitle" placeholder="VD: Câu chuyện đằng sau ca khúc Biển Chiều Mưa...">
+                </div>
+                <div class="form-group">
+                    <label>Nội dung bài viết (nhấn Enter để xuống dòng thoải mái):</label>
+                    <textarea id="newPostContent" rows="5" placeholder="Viết nội dung bài báo, chia sẻ cảm xúc âm nhạc tại đây..."></textarea>
+                </div>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div class="form-group" style="flex: 1; min-width: 220px;">
+                        <label>Chọn ảnh từ máy tính / điện thoại (tùy chọn):</label>
+                        <input type="file" id="newPostImageFile" accept="image/*">
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 220px;">
+                        <label>Hoặc dán link ảnh online (tùy chọn):</label>
+                        <input type="text" id="newPostImageUrl" placeholder="https://...">
+                    </div>
+                </div>
+                <button class="admin-btn" id="btnPublishPost"><i class="fas fa-paper-plane"></i> Đăng Bài Lên Bảng Tin</button>
+            </div>
+        </section>
+
+        <section class="bio-section">
+            <h2 class="bio-title">Hành trình giữa Y Dược và Âm Nhạc</h2>
+            <div class="bio-content">
+                <p>
+                    Ở Đà Nẵng, <span class="bio-highlight">Nguyễn Tấn Sao Mai</span> là một trường hợp nghệ thuật đầy thú vị. Ông mang trong mình hai con người tưởng chừng đối lập: một Dược sĩ tỉ mỉ, khoa học với chiếc áo blouse trắng ban ngày, và một người nghệ sĩ đa sầu, lãng mạn khi đêm về bên cây đàn guitar. Sự giao thoa này đã tạo nên một chất nhạc rất riêng – vừa chân thực, mộc mạc lại vừa sâu lắng, tinh tế.
+                </p>
+                <p>
+                    Âm nhạc đối với Dược sĩ Sao Mai không phải là sự nghiệp để mưu cầu danh tiếng, mà là "thánh đường" để ông giãi bày tâm sự và cân bằng lại những áp lực của công việc chuyên môn. Nguồn cảm hứng bất tận trong các sáng tác của ông chính là tình yêu nồng nàn dành cho mảnh đất và con người <span class="bio-highlight">Đà Nẵng</span>. Những dòng sông Hàn thơ mộng, những chiều biển vắng hay những ký ức thanh xuân dưới mái trường Dược khoa đều trở thành những nốt nhạc đầy hoài niệm.
+                </p>
+                <p>
+                    Khán giả yêu mến Nguyễn Tấn Sao Mai qua những bản tình ca đẹp như thơ: <i>"Biển Chiều Mưa", "Sông Hàn Mùa Thu Sang", "Nốt Trầm Mùa Hạ"</i>... Ông được ví như một "người chép sử" thầm lặng của cảm xúc, dùng giai điệu để lưu giữ lại những khoảnh khắc đẹp đẽ của cuộc đời.
+                </p>
+            </div>
+        </section>
+
+        <section id="music-gallery">
+            <h2 style="text-align: center; margin-bottom: 40px; font-size: 2.5rem; font-family: 'Playfair Display', serif; color: var(--primary-dark);">Tuyển Tập Tác Phẩm Chọn Lọc</h2>
+
+            <div class="gallery-wrapper">
+                <div class="video-main-col">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <div class="video-placeholder-msg">
+                            <i class="fas fa-film"></i> Video đang phát thu nhỏ ở góc màn hình
+                        </div>
+                        <div class="video-frame-container" id="videoFrameContainer">
+                            <div class="mini-player-bar">
+                                <span id="miniPlayerTitle" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px;">Đang phát...</span>
+                                <div class="mini-player-actions">
+                                    <button class="mini-player-btn" id="btnBackToVideo" title="Quay lại video chính">↑ Về video</button>
+                                    <button class="mini-player-btn close-mini" id="btnCloseMini" title="Ẩn khung thu nhỏ">✕</button>
+                                </div>
+                            </div>
+                            <iframe id="mainPlayer" 
+                                src="https://www.youtube.com/embed/fj0zgARAJ2E?enablejsapi=1" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <div class="video-info-bar">
+                        <div id="displayTitle" class="now-playing-title">Biển Chiều Mưa</div>
+                        <div class="video-stats">
+                            <div class="stat-item"><i class="fas fa-eye"></i> <span id="displayViews">0 views</span></div>
+
+                            <div class="stat-item like-button-container" id="likeButton">
+                                <i class="fas fa-thumbs-up" id="likeIcon"></i> <span id="displayLikes">0 likes</span>
+                            </div>
+
+                            <div class="stat-item"><i class="fas fa-calendar-alt"></i> <span id="displayDate">2022</span></div>
+
+                            <div class="sub-button-container" id="subButton">
+                                <i class="fas fa-bell" id="subIcon"></i>
+                                <span id="subText">Đăng ký</span>
+                                <span class="sub-count-badge" id="displaySubs">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist-col">
+                    <div class="playlist-header">DANH SÁCH PHÁT</div>
+                    <ul class="playlist-items" id="playlistContainer">
+                        <li class="playlist-item active" data-id="fj0zgARAJ2E">
+                            <span class="item-index">01</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Biển Chiều Mưa</span> <span class="item-meta">Nguyễn Tấn Sao Mai</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="4FbCZJRVhjQ">
+                            <span class="item-index">02</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Sông Hàn Mùa Thu Sang</span> <span class="item-meta">Hòa âm: AI</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="T8-apPoGQHc">
+                            <span class="item-index">03</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Vẫn Là Em</span> <span class="item-meta">Trữ tình</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="67UpU5Rc6Ls">
+                            <span class="item-index">04</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Ngày Bình Yên</span> <span class="item-meta">Nhẹ nhàng</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="lVsZLyapTic">
+                            <span class="item-index">05</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Dược Khoa Chúng Mình</span> <span class="item-meta">Kỷ niệm trường Dược</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="aNzzM5S4wqo">
+                            <span class="item-index">06</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Nốt Trầm Mùa Hạ</span> <span class="item-meta">Sáng tác tiêu biểu</span> </div>
+                        </li>
+                        <li class="playlist-item" data-id="x0GkYdRa5E8">
+                            <span class="item-index">07</span> <i class="fas fa-volume-up playing-icon"></i>
+                            <div class="item-info"> <span class="item-title">Chiều Cuối Năm</span> <span class="item-meta">Nhạc xuân</span> </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MỤC BẢNG TIN BÀI BÁO KIỂU FACEBOOK (HIỂN THỊ CÔNG KHAI CHO MỌI NGƯỜI) -->
+        <section id="news-feed" class="news-feed-section">
+            <h2 class="news-feed-heading">
+                <i class="fas fa-newspaper" style="color: var(--accent-gold); margin-right: 10px;"></i>
+                Bảng Tin &amp; Bài Viết Mới Nhất
+            </h2>
+            <p class="news-feed-sub">Vừa lướt đọc bài viết, bình luận giao lưu — vừa nghe nhạc thu nhỏ ở góc màn hình</p>
+            <div id="postsContainer" class="fb-feed-container">
+                <div style="text-align:center; padding: 30px; color: #888;">Đang tải bài viết...</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Nhạc sĩ Nguyễn Tấn Sao Mai. All Rights Reserved.</p>
+        <a href="https://www.youtube.com/@nguyentansaomaimusic" target="_blank" class="social-link">
+            <i class="fab fa-youtube"></i> Đăng ký kênh YouTube
+        </a>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+        import { getDatabase, ref, onValue, runTransaction, get, child, set, update, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // Cấu hình Database (giữ nguyên toàn bộ bài hát, lượt xem, lượt like, bài viết)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFjZWTNX-7WCPwWnN53C5DfTixnSK86ew",
+            authDomain: "nguyentansaomai-98297.firebaseapp.com",
+            databaseURL: "https://nguyentansaomai-98297-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "nguyentansaomai-98297",
+            storageBucket: "nguyentansaomai-98297.firebasestorage.app",
+            messagingSenderId: "830292066514",
+            appId: "1:830292066514:web:bdbc0c250c3e12ed42ed0b",
+            measurementId: "G-59XG0MF72L"
+        };
+
+        // Cấu hình Đăng nhập Google (khớp với dự án Nguyentansaomai - 30080 của bạn)
+        const authFirebaseConfig = {
+            apiKey: "AIzaSyAfkaCFHot39-VRjs9ykpvg8nv1BRdBa1A",
+            authDomain: "nguyentansaomai-30080.firebaseapp.com",
+            projectId: "nguyentansaomai-30080",
+            storageBucket: "nguyentansaomai-30080.firebasestorage.app",
+            messagingSenderId: "987296985011",
+            appId: "1:987296985011:web:6f6559ae3c3caf8df4e5c6",
+            measurementId: "G-LZJLVTTCSZ"
+        };
+
+        // Khởi tạo Firebase
+        const app = initializeApp(firebaseConfig);
+        const authApp = initializeApp(authFirebaseConfig, "authApp");
+        let analytics = null;
+        try { analytics = getAnalytics(app); } catch (e) {}
+        const db = getDatabase(app);
+        const auth = getAuth(authApp);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+        // Cấu hình phân quyền Admin
+        const SUPER_ADMIN_EMAIL = "khuedang0711@gmail.com"; // Toàn quyền (cả chỉnh sửa Like, View, Sub)
+        const SUB_ADMIN_EMAILS = ["dshaiytedn@gmail.com"];  // Chỉ đăng bài báo & đăng video, KHÔNG sửa số liệu
+        let currentUser = null;
+        let isAdmin = false;
+        let isSuperAdmin = false;
+
+        // --- BIẾN ĐỒNG BỘ THỜI GIAN SERVER ---
+        let serverTimeOffset = 0;
+        const offsetRef = ref(db, ".info/serverTimeOffset");
+        onValue(offsetRef, (snap) => {
+            serverTimeOffset = snap.val() || 0;
+        });
+
+        // --- CƠ SỞ DỮ LIỆU CỐ ĐỊNH (METADATA GỐC) ---
+        const songData = {
+            'fj0zgARAJ2E': { title: "Biển Chiều Mưa", meta: "Nguyễn Tấn Sao Mai", baseViews: 15420, baseLikes: 1250, date: "19/11/2023", order: 1 },
+            '4FbCZJRVhjQ': { title: "Sông Hàn Mùa Thu Sang", meta: "Hòa âm: AI", baseViews: 8300, baseLikes: 850, date: "12/11/2025", order: 2 },
+            'T8-apPoGQHc': { title: "Vẫn Là Em", meta: "Trữ tình", baseViews: 5100, baseLikes: 420, date: "31/12/2023", order: 3 },
+            '67UpU5Rc6Ls': { title: "Ngày Bình Yên", meta: "Nhẹ nhàng", baseViews: 3200, baseLikes: 310, date: "8/12/2023", order: 4 },
+            'lVsZLyapTic': { title: "Dược Khoa Chúng Mình", meta: "Kỷ niệm trường Dược", baseViews: 12500, baseLikes: 950, date: "12/10/2024", order: 5 },
+            'aNzzM5S4wqo': { title: "Nốt Trầm Mùa Hạ", meta: "Sáng tác tiêu biểu", baseViews: 4500, baseLikes: 350, date: "13/11/2025", order: 6 },
+            'x0GkYdRa5E8': { title: "Chiều Cuối Năm", meta: "Nhạc xuân", baseViews: 2800, baseLikes: 210, date: "23/11/2022", order: 7 }
+        };
+
+        let allSongsCache = { ...songData };
+        const START_DATE = new Date("2025-12-03T00:01:00+07:00");
+
+        function getSeededRandom(seed, min, max) {
+            let t = seed + 0x6D2B79F5;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            const random = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            return Math.floor(random * (max - min + 1)) + min;
+        }
+
+        function calculateGrowth() {
+            const estimatedServerTime = Date.now() + serverTimeOffset;
+            const now = new Date(estimatedServerTime);
+            if (now < START_DATE) return { views: 0, likes: 0 };
+
+            const diffMs = now - START_DATE;
+            const minutesElapsed = Math.floor(diffMs / 60000);
+            let addedViews = 0;
+            let addedLikes = 0;
+            for (let i = 0; i < minutesElapsed; i++) {
+                addedViews += getSeededRandom(i * 2, 50, 75);
+                addedLikes += getSeededRandom(i * 2 + 1, 25, 30);
+            }
+            return { views: addedViews, likes: addedLikes };
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = formatNumber(currentValue) + (obj.id.includes('View') ? " views" : " likes");
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        let currentActiveId = 'fj0zgARAJ2E';
+        let currentListenerUnsubscribe = null;
+        let currentUpdateInterval = null;
+        let allPostsCache = {};
+        let postsLoaded = false;
+        const expandedPosts = new Set();
+
+        // =========================================================================
+        // 1. ĐĂNG NHẬP GOOGLE CHÍNH THỨC & PHÂN QUYỀN ADMIN
+        // =========================================================================
+        function updateAuthUI(user) {
+            currentUser = user;
+            const authContainer = document.getElementById('authContainer');
+            const adminPanel = document.getElementById('adminPanel');
+            const adminStatsBox = document.getElementById('adminStatsBox');
+            const newVidInitialStats = document.getElementById('newVidInitialStats');
+            const adminHeaderText = document.getElementById('adminHeaderText');
+            const adminGrid = document.querySelector('#adminPanel .admin-grid');
+
+            if (user) {
+                const emailLower = (user.email || "").toLowerCase();
+                isSuperAdmin = emailLower === SUPER_ADMIN_EMAIL;
+                isAdmin = isSuperAdmin || SUB_ADMIN_EMAILS.includes(emailLower);
+
+                if (authContainer) {
+                    authContainer.innerHTML = `
+                        <div class="user-profile">
+                            <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email) + '&background=c5a059&color=fff'}" alt="Avatar">
+                            <span>${user.displayName || user.email}</span>
+                            ${isAdmin ? '<span class="admin-badge">ADMIN</span>' : ''}
+                            <button class="logout-btn" id="logoutBtn">Đăng xuất</button>
+                        </div>
+                    `;
+                    document.getElementById('logoutBtn').addEventListener('click', window.logoutGoogle);
+                }
+
+                if (adminPanel) adminPanel.style.display = isAdmin ? 'block' : 'none';
+                if (adminHeaderText && isAdmin) adminHeaderText.innerText = `Bảng Điều Khiển Admin (${user.email})`;
+                if (adminStatsBox) adminStatsBox.style.display = isSuperAdmin ? 'block' : 'none';
+                if (newVidInitialStats) newVidInitialStats.style.display = isSuperAdmin ? 'flex' : 'none';
+                if (adminGrid) adminGrid.style.gridTemplateColumns = isSuperAdmin ? '' : '1fr';
+            } else {
+                isAdmin = false;
+                isSuperAdmin = false;
+                if (authContainer) {
+                    authContainer.innerHTML = `
+                        <button class="google-login-btn" id="loginBtn">
+                            <i class="fab fa-google" style="color: #DB4437;"></i> Đăng nhập Google
+                        </button>
+                    `;
+                    document.getElementById('loginBtn').addEventListener('click', window.loginWithGoogle);
+                }
+                if (adminPanel) adminPanel.style.display = 'none';
+            }
+
+            checkUserLikeStatus(currentActiveId);
+            checkUserSubStatus();
+            if (postsLoaded) renderPosts();
+        }
+
+        window.loginWithGoogle = async function() {
+            if (window.location.protocol === 'file:') {
+                alert("Google không cho phép đăng nhập thật khi mở trực tiếp file .html trên máy!\n\nHãy mở web qua tên miền online hoặc Live Server.");
+                return;
+            }
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                if (result && result.user) {
+                    updateAuthUI(result.user);
+                }
+            } catch (error) {
+                console.error("Lỗi đăng nhập Google:", error);
+                if (error.code === 'auth/popup-closed-by-user') {
+                    return;
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    alert("Tên miền web này (" + window.location.hostname + ") chưa được thêm vào Firebase!\n\nVào Firebase Console -> Xác thực -> Cài đặt -> Các miền được ủy quyền -> Thêm tên miền này.");
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    alert("Bạn chưa bật đăng nhập Google trong Firebase Console -> Xác thực -> Phương thức kết nối.");
+                } else if (error.code === 'auth/popup-blocked') {
+                    alert("Trình duyệt đang chặn cửa sổ bật lên (Popup). Hãy cho phép mở Popup rồi bấm lại nhé!");
+                } else {
+                    alert("Không thể đăng nhập Google: " + error.message);
+                }
+            }
+        };
+
+        window.logoutGoogle = async function() {
+            try {
+                await signOut(auth);
+            } catch (e) {
+                console.error("Lỗi đăng xuất:", e);
+            }
+            updateAuthUI(null);
+        };
+
+        onAuthStateChanged(auth, (firebaseUser) => {
+            updateAuthUI(firebaseUser || null);
+        });
+
+        // =========================================================================
+        // 2. ĐỒNG BỘ DANH SÁCH BÀI HÁT & RENDER PLAYLIST
+        // =========================================================================
+        async function checkAndMigrateData() {
+            const dbRef = ref(db);
+            try {
+                const snapshot = await get(child(dbRef, `songs`));
+                if (!snapshot.exists()) {
+                    for (const [id, data] of Object.entries(songData)) {
+                        await set(ref(db, 'songs/' + id), {
+                            title: data.title,
+                            meta: data.meta,
+                            date: data.date,
+                            views: data.baseViews,
+                            likes: data.baseLikes,
+                            order: data.order
+                        });
+                    }
+                } else {
+                    const existing = snapshot.val();
+                    for (const [id, data] of Object.entries(songData)) {
+                        if (!existing[id] || !existing[id].title) {
+                            await update(ref(db, 'songs/' + id), {
+                                title: data.title,
+                                meta: data.meta,
+                                date: data.date,
+                                order: data.order
+                            });
+                        }
+                    }
+                }
+
+                const subSnap = await get(child(dbRef, `channel/subscribers`));
+                if (!subSnap.exists()) {
+                    await set(ref(db, 'channel/subscribers'), 1520);
+                }
+            } catch (error) {
+                console.error("Lỗi đồng bộ:", error);
+            }
+        }
+
+        function listenToPlaylist() {
+            const songsRef = ref(db, 'songs');
+            onValue(songsRef, (snapshot) => {
+                const data = snapshot.val() || {};
+                allSongsCache = {};
+
+                for (const [id, def] of Object.entries(songData)) {
+                    allSongsCache[id] = { ...def, ...(data[id] || {}) };
+                }
+                for (const [id, val] of Object.entries(data)) {
+                    if (!allSongsCache[id]) {
+                        allSongsCache[id] = {
+                            title: val.title || "Bài hát mới",
+                            meta: val.meta || "Nguyễn Tấn Sao Mai",
+                            date: val.date || "2025",
+                            views: val.views || 0,
+                            likes: val.likes || 0,
+                            order: val.order || 99
+                        };
+                    }
+                }
+
+                renderPlaylistUI();
+                updateAdminSelectDropdown();
+            });
+        }
+
+        function renderPlaylistUI() {
+            const container = document.getElementById('playlistContainer');
+            if (!container) return;
+            const sortedIds = Object.keys(allSongsCache).sort((a, b) => (allSongsCache[a].order || 99) - (allSongsCache[b].order || 99));
+
+            container.innerHTML = '';
+            sortedIds.forEach((id, idx) => {
+                const song = allSongsCache[id];
+                const li = document.createElement('li');
+                li.className = 'playlist-item' + (id === currentActiveId ? ' active' : '');
+                li.setAttribute('data-id', id);
+
+                const indexStr = (idx + 1) < 10 ? '0' + (idx + 1) : (idx + 1);
+                li.innerHTML = `
+                    <span class="item-index">${indexStr}</span> <i class="fas fa-volume-up playing-icon"></i>
+                    <div class="item-info">
+                        <span class="item-title">${escapeHTML(song.title || songData[id]?.title || id)}</span>
+                        <span class="item-meta">${escapeHTML(song.meta || songData[id]?.meta || 'Nguyễn Tấn Sao Mai')}</span>
+                    </div>
+                `;
+                li.addEventListener('click', function() {
+                    window.playVideo(id, this);
+                });
+                container.appendChild(li);
+            });
+
+            const activeSong = allSongsCache[currentActiveId];
+            if (activeSong) {
+                document.getElementById('displayTitle').innerText = activeSong.title;
+                document.getElementById('displayDate').innerText = activeSong.date;
+            }
+        }
+
+        function listenToSongData(videoId, shouldAnimate = false) {
+            if (currentListenerUnsubscribe) {
+                currentListenerUnsubscribe();
+                currentListenerUnsubscribe = null;
+            }
+            if (currentUpdateInterval) {
+                clearInterval(currentUpdateInterval);
+                currentUpdateInterval = null;
+            }
+
+            const songRef = ref(db, 'songs/' + videoId);
+            let currentBaseViews = 0;
+            let currentBaseLikes = 0;
+
+            const updateUI = () => {
+                const growth = calculateGrowth();
+                const totalViews = Math.max(0, currentBaseViews + growth.views);
+                const totalLikes = Math.max(0, currentBaseLikes + growth.likes);
+                const viewObj = document.getElementById('displayViews');
+                const likeObj = document.getElementById('displayLikes');
+
+                if (shouldAnimate) {
+                    animateValue(viewObj, 0, totalViews, 1500);
+                    animateValue(likeObj, 0, totalLikes, 1500);
+                    shouldAnimate = false;
+                } else {
+                    viewObj.innerHTML = formatNumber(totalViews) + " views";
+                    likeObj.innerHTML = formatNumber(totalLikes) + " likes";
+                }
+            };
+
+            const unsubscribe = onValue(songRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    currentBaseViews = data.views !== undefined ? data.views : (songData[videoId]?.baseViews || 0);
+                    currentBaseLikes = data.likes !== undefined ? data.likes : (songData[videoId]?.baseLikes || 0);
+                } else if (songData[videoId]) {
+                    currentBaseViews = songData[videoId].baseViews;
+                    currentBaseLikes = songData[videoId].baseLikes;
+                }
+                updateUI();
+            });
+
+            currentUpdateInterval = setInterval(updateUI, 1000);
+            currentListenerUnsubscribe = unsubscribe;
+        }
+
+        function incrementView(videoId) {
+            const viewsRef = ref(db, 'songs/' + videoId + '/views');
+            runTransaction(viewsRef, (currentViews) => (currentViews || 0) + 1);
+        }
+
+        // =========================================================================
+        // 3. CHỨC NĂNG LIKE VIDEO & ĐĂNG KÝ KÊNH
+        // =========================================================================
+        async function checkUserLikeStatus(videoId) {
+            const likeButton = document.getElementById('likeButton');
+            if (!likeButton) return;
+            if (!currentUser) {
+                likeButton.classList.remove('liked');
+                return;
+            }
+            const userLikeRef = ref(db, `user_likes/${currentUser.uid}/${videoId}`);
+            const snap = await get(userLikeRef);
+            if (snap.exists() && snap.val() === true) {
+                likeButton.classList.add('liked');
+            } else {
+                likeButton.classList.remove('liked');
+            }
+        }
+
+        window.toggleLike = async function() {
+            if (!currentUser) {
+                window.loginWithGoogle();
+                return;
+            }
+            const likeButton = document.getElementById('likeButton');
+            const userLikeRef = ref(db, `user_likes/${currentUser.uid}/${currentActiveId}`);
+            const likesRef = ref(db, 'songs/' + currentActiveId + '/likes');
+
+            const snap = await get(userLikeRef);
+            const isLiked = snap.exists() && snap.val() === true;
+
+            if (isLiked) {
+                await set(userLikeRef, null);
+                runTransaction(likesRef, (currentLikes) => (currentLikes || 0) - 1);
+                likeButton.classList.remove('liked');
+            } else {
+                await set(userLikeRef, true);
+                runTransaction(likesRef, (currentLikes) => (currentLikes || 0) + 1);
+                likeButton.classList.add('liked');
+            }
+        };
+
+        function listenToSubscribers() {
+            const subRef = ref(db, 'channel/subscribers');
+            onValue(subRef, (snap) => {
+                const count = snap.val() !== null ? snap.val() : 1520;
+                const displaySubs = document.getElementById('displaySubs');
+                if (displaySubs) displaySubs.innerText = formatNumber(count);
+
+                const editChannelSubs = document.getElementById('editChannelSubs');
+                if (editChannelSubs && document.activeElement !== editChannelSubs) {
+                    editChannelSubs.value = count;
+                }
+            });
+        }
+
+        async function checkUserSubStatus() {
+            const subButton = document.getElementById('subButton');
+            const subText = document.getElementById('subText');
+            if (!subButton || !subText) return;
+            if (!currentUser) {
+                subButton.classList.remove('subscribed');
+                subText.innerText = "Đăng ký";
+                return;
+            }
+            const userSubRef = ref(db, `user_subscriptions/${currentUser.uid}`);
+            const snap = await get(userSubRef);
+            if (snap.exists() && snap.val() === true) {
+                subButton.classList.add('subscribed');
+                subText.innerText = "Đã đăng ký";
+            } else {
+                subButton.classList.remove('subscribed');
+                subText.innerText = "Đăng ký";
+            }
+        }
+
+        window.toggleSubscribe = async function() {
+            if (!currentUser) {
+                window.loginWithGoogle();
+                return;
+            }
+            const subButton = document.getElementById('subButton');
+            const subText = document.getElementById('subText');
+            const userSubRef = ref(db, `user_subscriptions/${currentUser.uid}`);
+            const channelSubRef = ref(db, 'channel/subscribers');
+
+            const snap = await get(userSubRef);
+            const isSubbed = snap.exists() && snap.val() === true;
+
+            if (isSubbed) {
+                await set(userSubRef, null);
+                runTransaction(channelSubRef, (c) => Math.max(0, (c || 1520) - 1));
+                subButton.classList.remove('subscribed');
+                subText.innerText = "Đăng ký";
+            } else {
+                await set(userSubRef, true);
+                runTransaction(channelSubRef, (c) => (c || 1520) + 1);
+                subButton.classList.add('subscribed');
+                subText.innerText = "Đã đăng ký";
+            }
+        };
+
+        // =========================================================================
+        // 4. CHỨC NĂNG QUẢN TRỊ VIDEO & SỐ LIỆU CHO ADMIN
+        // =========================================================================
+        function extractYouTubeId(input) {
+            input = input.trim();
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = input.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : input;
+        }
+
+        function updateAdminSelectDropdown() {
+            const select = document.getElementById('editVidSelect');
+            if (!select) return;
+            const currentSelected = select.value || currentActiveId;
+            select.innerHTML = '';
+
+            const sortedIds = Object.keys(allSongsCache).sort((a, b) => (allSongsCache[a].order || 99) - (allSongsCache[b].order || 99));
+            sortedIds.forEach(id => {
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.textContent = `${allSongsCache[id].title} (${id})`;
+                select.appendChild(opt);
+            });
+
+            if (allSongsCache[currentSelected]) {
+                select.value = currentSelected;
+            }
+            loadSelectedSongStatsToForm();
+        }
+
+        function loadSelectedSongStatsToForm() {
+            const select = document.getElementById('editVidSelect');
+            if (!select) return;
+            const id = select.value;
+            if (!id || !allSongsCache[id]) return;
+
+            const growth = calculateGrowth();
+            const baseViews = allSongsCache[id].views !== undefined ? allSongsCache[id].views : (allSongsCache[id].baseViews || 0);
+            const baseLikes = allSongsCache[id].likes !== undefined ? allSongsCache[id].likes : (allSongsCache[id].baseLikes || 0);
+
+            document.getElementById('editVidViews').value = Math.max(0, baseViews + growth.views);
+            document.getElementById('editVidLikes').value = Math.max(0, baseLikes + growth.likes);
+        }
+
+        const btnAddVideo = document.getElementById('btnAddVideo');
+        if (btnAddVideo) {
+            btnAddVideo.addEventListener('click', async () => {
+                if (!isAdmin) return alert("Chỉ Admin mới có quyền này!");
+                const rawUrl = document.getElementById('newVidUrl').value;
+                const title = document.getElementById('newVidTitle').value.trim();
+                const meta = document.getElementById('newVidMeta').value.trim() || "Nguyễn Tấn Sao Mai";
+                const date = document.getElementById('newVidDate').value.trim() || new Date().toLocaleDateString('vi-VN');
+                const desiredViews = isSuperAdmin ? (parseInt(document.getElementById('newVidViews').value) || 0) : 0;
+                const desiredLikes = isSuperAdmin ? (parseInt(document.getElementById('newVidLikes').value) || 0) : 0;
+
+                const videoId = extractYouTubeId(rawUrl);
+                if (!videoId || videoId.length !== 11 || !title) {
+                    return alert("Vui lòng nhập đúng Link YouTube (hoặc ID 11 ký tự) và Tên bài hát!");
+                }
+
+                const growth = calculateGrowth();
+                const nextOrder = Object.keys(allSongsCache).length + 1;
+
+                await set(ref(db, 'songs/' + videoId), {
+                    title: title,
+                    meta: meta,
+                    date: date,
+                    views: desiredViews - growth.views,
+                    likes: desiredLikes - growth.likes,
+                    order: nextOrder
+                });
+
+                alert(`Đã đăng bài hát "${title}" thành công!`);
+                document.getElementById('newVidUrl').value = '';
+                document.getElementById('newVidTitle').value = '';
+                window.playVideo(videoId, null);
+            });
+        }
+
+        const editVidSelect = document.getElementById('editVidSelect');
+        if (editVidSelect) editVidSelect.addEventListener('change', loadSelectedSongStatsToForm);
+
+        const btnUpdateStats = document.getElementById('btnUpdateStats');
+        if (btnUpdateStats) {
+            btnUpdateStats.addEventListener('click', async () => {
+                if (!isSuperAdmin) return alert("Chỉ tài khoản Admin chính mới có quyền chỉnh sửa số liệu!");
+                const videoId = document.getElementById('editVidSelect').value;
+                const desiredTotalViews = parseInt(document.getElementById('editVidViews').value) || 0;
+                const desiredTotalLikes = parseInt(document.getElementById('editVidLikes').value) || 0;
+
+                const growth = calculateGrowth();
+                await update(ref(db, 'songs/' + videoId), {
+                    views: desiredTotalViews - growth.views,
+                    likes: desiredTotalLikes - growth.likes
+                });
+                alert("Đã cập nhật lượt Xem và lượt Like thành công!");
+            });
+        }
+
+        const btnDeleteVideo = document.getElementById('btnDeleteVideo');
+        if (btnDeleteVideo) {
+            btnDeleteVideo.addEventListener('click', async () => {
+                if (!isSuperAdmin) return alert("Chỉ tài khoản Admin chính mới có quyền này!");
+                const videoId = document.getElementById('editVidSelect').value;
+                const title = allSongsCache[videoId]?.title || videoId;
+                if (!confirm(`Bạn có chắc chắn muốn xóa bài "${title}" khỏi danh sách?`)) return;
+
+                await remove(ref(db, 'songs/' + videoId));
+                delete songData[videoId];
+                alert("Đã xóa bài hát!");
+            });
+        }
+
+        const btnUpdateSubs = document.getElementById('btnUpdateSubs');
+        if (btnUpdateSubs) {
+            btnUpdateSubs.addEventListener('click', async () => {
+                if (!isSuperAdmin) return alert("Chỉ tài khoản Admin chính mới có quyền chỉnh sửa số liệu!");
+                const newSubs = parseInt(document.getElementById('editChannelSubs').value) || 0;
+                await set(ref(db, 'channel/subscribers'), newSubs);
+                alert("Đã cập nhật số người đăng ký kênh!");
+            });
+        }
+
+        window.playVideo = function(videoId, element) {
+            currentActiveId = videoId;
+            const player = document.getElementById('mainPlayer');
+            player.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&enablejsapi=1";
+
+            const songInfo = allSongsCache[videoId] || songData[videoId];
+            if (songInfo) {
+                document.getElementById('displayTitle').innerText = songInfo.title;
+                document.getElementById('displayDate').innerText = songInfo.date;
+                const miniTitle = document.getElementById('miniPlayerTitle');
+                if (miniTitle) miniTitle.innerText = songInfo.title;
+            }
+
+            checkUserLikeStatus(videoId);
+
+            document.querySelectorAll('.playlist-item').forEach(item => item.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                const initialItem = document.querySelector(`.playlist-item[data-id="${videoId}"]`);
+                if (initialItem) initialItem.classList.add('active');
+            }
+
+            if (window.innerWidth < 900 && element) {
+                document.getElementById('videoPlaceholder').scrollIntoView({ behavior: "smooth" });
+            }
+
+            if (editVidSelect && allSongsCache[videoId]) {
+                editVidSelect.value = videoId;
+                loadSelectedSongStatsToForm();
+            }
+
+            incrementView(videoId);
+            listenToSongData(videoId, true);
+        };
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // =========================================================================
+        // 5. VIDEO TỰ THU NHỎ KHI CUỘN LƯỚT BÀI BÁO (KIỂU FACEBOOK WATCH)
+        // =========================================================================
+        function initFloatingPlayer() {
+            const placeholder = document.getElementById('videoPlaceholder');
+            const frameContainer = document.getElementById('videoFrameContainer');
+            const btnCloseMini = document.getElementById('btnCloseMini');
+            const btnBackToVideo = document.getElementById('btnBackToVideo');
+            const miniTitle = document.getElementById('miniPlayerTitle');
+            let miniDismissed = false;
+
+            function checkFloatState() {
+                if (!placeholder || !frameContainer) return;
+                const rect = placeholder.getBoundingClientRect();
+                const displayTitle = document.getElementById('displayTitle');
+                if (miniTitle && displayTitle) miniTitle.innerText = displayTitle.innerText;
+
+                if (rect.bottom < 40) {
+                    if (!miniDismissed) frameContainer.classList.add('is-floating');
+                } else {
+                    frameContainer.classList.remove('is-floating');
+                    miniDismissed = false;
+                }
+            }
+
+            window.addEventListener('scroll', checkFloatState, { passive: true });
+
+            if (btnCloseMini) {
+                btnCloseMini.addEventListener('click', () => {
+                    miniDismissed = true;
+                    frameContainer.classList.remove('is-floating');
+                });
+            }
+
+            if (btnBackToVideo) {
+                btnBackToVideo.addEventListener('click', () => {
+                    miniDismissed = false;
+                    placeholder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            }
+        }
+
+        // =========================================================================
+        // 6. BẢNG TIN BÀI BÁO KIỂU FACEBOOK (CÔNG KHAI CHO MỌI NGƯỜI)
+        // =========================================================================
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function compressImageToBase64(file, maxWidth = 900, quality = 0.75) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            if (!container) return;
+
+            const drafts = {};
+            const activeId = document.activeElement ? document.activeElement.id : '';
+            container.querySelectorAll('.fb-comment-input').forEach(inp => {
+                if (inp.value) drafts[inp.id] = inp.value;
+            });
+
+            const postIds = Object.keys(allPostsCache).sort((a, b) => {
+                return (allPostsCache[b].createdAt || 0) - (allPostsCache[a].createdAt || 0);
+            });
+
+            if (postIds.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding: 30px; color: #888;">Chưa có bài viết nào.</div>';
+                return;
+            }
+
+            const myAvatar = currentUser
+                ? (currentUser.photoURL || ('https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.email) + '&background=c5a059&color=fff'))
+                : 'https://ui-avatars.com/api/?name=Guest&background=ccc&color=fff';
+
+            let html = '';
+            postIds.forEach(postId => {
+                const post = allPostsCache[postId];
+                const likesObj = post.likes || {};
+                const likeCount = Math.max(0, (post.baseLikes || 0) + Object.keys(likesObj).length);
+                const isLiked = currentUser && likesObj[currentUser.uid] === true;
+
+                const commentsObj = post.comments || {};
+                const commentIds = Object.keys(commentsObj).sort((a, b) => (commentsObj[a].createdAt || 0) - (commentsObj[b].createdAt || 0));
+
+                const rawContent = post.content || '';
+                const isLong = rawContent.length > 350;
+                const isExpanded = expandedPosts.has(postId);
+                const shownText = (isLong && !isExpanded) ? escapeHTML(rawContent.slice(0, 350)) + '...' : escapeHTML(rawContent);
+
+                let commentsHTML = '';
+                commentIds.forEach(cmtId => {
+                    const c = commentsObj[cmtId];
+                    const canDelCmt = isAdmin || (currentUser && c.uid === currentUser.uid);
+                    commentsHTML += `
+                        <div class="fb-comment-item">
+                            <img class="fb-comment-avatar" src="${escapeHTML(c.photo)}" alt="Avatar">
+                            <div style="flex:1;">
+                                <div class="fb-comment-bubble">
+                                    <div class="fb-comment-author">
+                                        ${escapeHTML(c.name)}
+                                        ${c.isAdmin ? '<span class="admin-badge" style="margin-left:4px;">ADMIN</span>' : ''}
+                                    </div>
+                                    <p class="fb-comment-text">${escapeHTML(c.text)}</p>
+                                </div>
+                                <div class="fb-comment-meta">
+                                    <span>${escapeHTML(c.dateStr || '')}</span>
+                                    ${canDelCmt ? `<span class="fb-comment-del" onclick="window.deleteComment('${postId}','${cmtId}')">Xóa</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <article class="fb-post-card">
+                        <div class="fb-post-header">
+                            <img class="fb-author-avatar" src="https://i.ytimg.com/vi/fj0zgARAJ2E/hqdefault.jpg" alt="Nguyễn Tấn Sao Mai">
+                            <div class="fb-author-info">
+                                <div class="fb-author-name">
+                                    Nguyễn Tấn Sao Mai
+                                    <i class="fas fa-check-circle" style="color:#1877f2; font-size:0.9rem;" title="Trang chính thức"></i>
+                                </div>
+                                <div class="fb-post-time">${escapeHTML(post.dateStr || '')} &bull; <i class="fas fa-globe-asia"></i></div>
+                            </div>
+                            ${isAdmin ? `
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    ${isSuperAdmin ? `<button class="fb-delete-post-btn" style="background:#eef5ff; color:#1877f2; border-color:#b8d4fe;" onclick="window.editPostLikes('${postId}')"><i class="fas fa-thumbs-up"></i> Sửa Like</button>` : ''}
+                                    <button class="fb-delete-post-btn" onclick="window.deletePost('${postId}')"><i class="fas fa-trash"></i> Xóa bài</button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="fb-post-body">
+                            ${post.title ? `<h3 class="fb-post-title">${escapeHTML(post.title)}</h3>` : ''}
+                            <p class="fb-post-text">${shownText}${isLong ? `<span class="fb-readmore-btn" onclick="window.toggleExpandPost('${postId}')">${isExpanded ? ' Thu gọn' : ' Xem thêm'}</span>` : ''}</p>
+                        </div>
+
+                        ${post.image ? `<img class="fb-post-image" src="${escapeHTML(post.image)}" alt="Ảnh bài viết" loading="lazy">` : ''}
+
+                        <div class="fb-post-stats">
+                            <span><i class="fas fa-thumbs-up" style="color:#1877f2;"></i> ${formatNumber(likeCount)} lượt thích</span>
+                            <span>${commentIds.length} bình luận</span>
+                        </div>
+
+                        <div class="fb-post-actions">
+                            <button class="fb-action-btn ${isLiked ? 'liked' : ''}" onclick="window.togglePostLike('${postId}')">
+                                <i class="fas fa-thumbs-up"></i> ${isLiked ? 'Đã thích' : 'Thích'}
+                            </button>
+                            <button class="fb-action-btn" onclick="window.focusCommentInput('${postId}')">
+                                <i class="far fa-comment-alt"></i> Bình luận
+                            </button>
+                        </div>
+
+                        <div class="fb-comments-section">
+                            <div class="fb-comment-list">${commentsHTML}</div>
+                            <div class="fb-comment-form">
+                                <img class="fb-comment-avatar" src="${escapeHTML(myAvatar)}" alt="Bạn">
+                                <input type="text" class="fb-comment-input" id="cmtInput_${postId}" placeholder="${currentUser ? 'Viết bình luận của bạn...' : 'Đăng nhập Google để bình luận...'}" onkeydown="if(event.key==='Enter') window.addPostComment('${postId}')">
+                                <button class="fb-comment-send" onclick="window.addPostComment('${postId}')">Gửi</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            Object.keys(drafts).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = drafts[id];
+            });
+            if (activeId) {
+                const activeEl = document.getElementById(activeId);
+                if (activeEl) activeEl.focus();
+            }
+        }
+
+        window.toggleExpandPost = function(postId) {
+            if (expandedPosts.has(postId)) expandedPosts.delete(postId);
+            else expandedPosts.add(postId);
+            renderPosts();
+        };
+
+        window.focusCommentInput = function(postId) {
+            const el = document.getElementById('cmtInput_' + postId);
+            if (el) el.focus();
+        };
+
+        window.togglePostLike = async function(postId) {
+            if (!currentUser) {
+                window.loginWithGoogle();
+                return;
+            }
+            const likeRef = ref(db, `posts/${postId}/likes/${currentUser.uid}`);
+            const snap = await get(likeRef);
+            await set(likeRef, (snap.exists() && snap.val() === true) ? null : true);
+        };
+
+        window.addPostComment = async function(postId) {
+            if (!currentUser) {
+                window.loginWithGoogle();
+                return;
+            }
+            const input = document.getElementById('cmtInput_' + postId);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const now = Date.now();
+            const dateStr = new Date(now).toLocaleString('vi-VN', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+            input.value = '';
+            await set(ref(db, `posts/${postId}/comments/cmt_${now}`), {
+                uid: currentUser.uid,
+                name: currentUser.displayName || currentUser.email,
+                photo: currentUser.photoURL || ('https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.email) + '&background=c5a059&color=fff'),
+                isAdmin: isAdmin,
+                text: text,
+                createdAt: now,
+                dateStr: dateStr
+            });
+        };
+
+        window.deletePost = async function(postId) {
+            if (!isAdmin) return alert("Chỉ Admin mới có quyền xóa bài viết!");
+            if (!confirm("Bạn có chắc muốn xóa bài viết này không?")) return;
+            await remove(ref(db, 'posts/' + postId));
+        };
+
+        window.editPostLikes = async function(postId) {
+            if (!isSuperAdmin) return alert("Chỉ tài khoản Admin (Khuedang0711@gmail.com) mới có quyền sửa lượt Thích!");
+            const post = allPostsCache[postId];
+            if (!post) return;
+
+            const realLikesCount = Object.keys(post.likes || {}).length;
+            const currentTotal = Math.max(0, (post.baseLikes || 0) + realLikesCount);
+
+            const input = prompt("Nhập tổng số lượt Thích (Like) muốn hiển thị cho bài viết này:", currentTotal);
+            if (input === null) return;
+
+            const desiredTotal = parseInt(input.trim(), 10);
+            if (isNaN(desiredTotal) || desiredTotal < 0) {
+                return alert("Vui lòng nhập một số hợp lệ (từ 0 trở lên)!");
+            }
+
+            await update(ref(db, 'posts/' + postId), {
+                baseLikes: desiredTotal - realLikesCount
+            });
+        };
+
+        window.deleteComment = async function(postId, cmtId) {
+            if (!currentUser) return;
+            if (!confirm("Xóa bình luận này?")) return;
+            await remove(ref(db, `posts/${postId}/comments/${cmtId}`));
+        };
+
+        async function initNewsFeed() {
+            const postsRef = ref(db, 'posts');
+
+            onValue(postsRef, (snapshot) => {
+                postsLoaded = true;
+                allPostsCache = snapshot.val() || {};
+                renderPosts();
+            });
+
+            try {
+                const snap = await get(postsRef);
+                if (!snap.exists()) {
+                    await set(ref(db, 'posts/post_sample_1'), {
+                        title: "Biển Chiều Mưa & Ký ức Đà Nẵng trong từng nốt nhạc",
+                        content: "Có những buổi chiều tan ca rời chiếc áo blouse trắng, đứng lặng nhìn sóng biển Đà Nẵng dưới cơn mưa lất phất, giai điệu lại tự nhiên tìm về.\n\nCảm ơn quý khán giả đã luôn lắng nghe và đồng hành cùng những sáng tác mộc mạc của Nguyễn Tấn Sao Mai. Mọi người có thể bấm nghe nhạc phía trên rồi cuộn xuống đây đọc bài — khung nhạc sẽ tự thu nhỏ ở góc màn hình để vừa đọc vừa thưởng thức nhé!",
+                        image: "https://i.ytimg.com/vi/fj0zgARAJ2E/maxresdefault.jpg",
+                        createdAt: Date.now(),
+                        dateStr: new Date().toLocaleDateString('vi-VN'),
+                        baseLikes: 86
+                    });
+                    await set(ref(db, 'posts/post_sample_2'), {
+                        title: "Góc giao lưu cùng khán giả yêu nhạc",
+                        content: "Bạn yêu thích ca khúc nào nhất trong tuyển tập của Nhạc sĩ Nguyễn Tấn Sao Mai? Hãy đăng nhập Google và để lại bình luận phía dưới để cùng trò chuyện nhé!",
+                        image: "",
+                        createdAt: Date.now() - 60000,
+                        dateStr: new Date().toLocaleDateString('vi-VN'),
+                        baseLikes: 54
+                    });
+                }
+            } catch (e) { console.error("Lỗi tạo bài mẫu:", e); }
+
+            const btnPublish = document.getElementById('btnPublishPost');
+            if (btnPublish) {
+                btnPublish.addEventListener('click', async () => {
+                    if (!isAdmin) return alert("Chỉ Admin mới có quyền đăng bài!");
+                    const titleEl = document.getElementById('newPostTitle');
+                    const contentEl = document.getElementById('newPostContent');
+                    const fileEl = document.getElementById('newPostImageFile');
+                    const urlEl = document.getElementById('newPostImageUrl');
+
+                    const title = titleEl.value.trim();
+                    const content = contentEl.value.trim();
+                    if (!title && !content) {
+                        return alert("Vui lòng nhập tiêu đề hoặc nội dung bài viết!");
+                    }
+
+                    btnPublish.disabled = true;
+                    btnPublish.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang đăng bài...';
+
+                    try {
+                        let imageData = urlEl.value.trim();
+                        if (fileEl.files && fileEl.files[0]) {
+                            imageData = await compressImageToBase64(fileEl.files[0]);
+                        }
+
+                        const now = Date.now();
+                        const dateStr = new Date(now).toLocaleString('vi-VN', {
+                            day: '2-digit', month: '2-digit', year: 'numeric',
+                            hour: '2-digit', minute: '2-digit'
+                        });
+
+                        await set(ref(db, 'posts/post_' + now), {
+                            title: title,
+                            content: content,
+                            image: imageData || "",
+                            createdAt: now,
+                            dateStr: dateStr,
+                            baseLikes: 0
+                        });
+
+                        titleEl.value = '';
+                        contentEl.value = '';
+                        fileEl.value = '';
+                        urlEl.value = '';
+                        alert("Đã đăng bài báo lên Bảng tin thành công!");
+                        document.getElementById('news-feed').scrollIntoView({ behavior: 'smooth' });
+                    } catch (err) {
+                        alert("Lỗi khi đăng bài: " + err.message);
+                    } finally {
+                        btnPublish.disabled = false;
+                        btnPublish.innerHTML = '<i class="fas fa-paper-plane"></i> Đăng Bài Lên Bảng Tin';
+                    }
+                });
+            }
+        }
+
+        // --- KHỞI TẠO ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) loginBtn.addEventListener('click', window.loginWithGoogle);
+
+            const likeBtn = document.getElementById('likeButton');
+            if (likeBtn) likeBtn.addEventListener('click', window.toggleLike);
+
+            const subBtn = document.getElementById('subButton');
+            if (subBtn) subBtn.addEventListener('click', window.toggleSubscribe);
+
+            listenToPlaylist();
+            listenToSubscribers();
+            window.playVideo(currentActiveId, null);
+            checkAndMigrateData();
+            initFloatingPlayer();
+            initNewsFeed();
+        });
+    </script>
+</body>
+</html>
